@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>스크롤 유니버스 | 검사 화면</title>
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link
+      rel="stylesheet"
+      as="style"
+      crossorigin
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body class="app-body" data-page="test">
+    <header class="app-topbar">
+      <div class="app-topbar__brand">
+        <img src="./assets/icons/logo-icon.svg" alt="" class="app-topbar__logo" />
+        <span>스크롤 유니버스</span>
+      </div>
+    </header>
+
+    <main class="app-shell app-shell--test">
+      <section id="test-screen" class="test-screen">
+        <header class="test-hud fixed top-[4.5rem] left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-md z-40">
+          <div class="test-hud__inner">
+            <p class="test-hud__label">SCROLL DISTANCE</p>
+            <p id="distance-meter" class="test-hud__meter">0.00m</p>
+            <p id="distance-caption" class="test-hud__caption">아직 스크롤을 시작하지 않았어요.</p>
+            <div class="progress-track">
+              <div id="distance-progress" class="progress-fill"></div>
+            </div>
+          </div>
+        </header>
+
+        <div class="scroll-space" aria-hidden="true"></div>
+
+        <section class="mood-panel fixed bottom-[3.5rem] left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-md z-40">
+          <h1 class="page-title">기분 점 찍기</h1>
+          <p class="page-subtitle">
+            첫 클릭은 시청 전(파란 점), 두 번째 클릭은 시청 후(빨간 점)입니다.
+          </p>
+
+          <div class="mood-axis-wrap mt-4">
+            <div class="mood-axis-label mood-axis-label--x-left">피곤</div>
+            <div class="mood-axis-label mood-axis-label--x-right">활기</div>
+            <div class="mood-axis-label mood-axis-label--y-top">행복</div>
+            <div class="mood-axis-label mood-axis-label--y-bottom">우울</div>
+
+            <div id="mood-board" class="mood-board" role="button" tabindex="0" aria-label="기분 좌표 보드">
+              <svg id="mood-arrow-layer" class="mood-arrow-layer" viewBox="0 0 300 300" preserveAspectRatio="none">
+                <defs>
+                  <marker
+                    id="arrow-head"
+                    markerWidth="8"
+                    markerHeight="8"
+                    refX="6"
+                    refY="3"
+                    orient="auto"
+                  >
+                    <polygon points="0 0, 6 3, 0 6" fill="#ef4444"></polygon>
+                  </marker>
+                </defs>
+                <line id="mood-arrow" class="hidden" x1="0" y1="0" x2="0" y2="0"></line>
+              </svg>
+            </div>
+          </div>
+
+          <button id="save-result-button" class="btn-primary w-full mt-4" type="button">결과 저장하기</button>
+          <p id="save-error" class="form-error hidden"></p>
+        </section>
+      </section>
+    </main>
+
+    <nav id="app-nav" class="app-nav" aria-label="메인 내비게이션">
+      <div class="nav-shell">
+        <button class="nav-item" type="button" data-nav="login">
+          <img src="./assets/icons/icon-1-313.svg" alt="" class="nav-item__icon" />
+          <span>로그인</span>
+        </button>
+        <button class="nav-item" type="button" data-nav="feed">
+          <img src="./assets/icons/icon-1-42.svg" alt="" class="nav-item__icon" />
+          <span>피드</span>
+        </button>
+        <button class="nav-item is-active" type="button" data-nav="test">
+          <img src="./assets/icons/icon-1-20.svg" alt="" class="nav-item__icon" />
+          <span>검사</span>
+        </button>
+        <button class="nav-item" type="button" data-nav="mypage">
+          <img src="./assets/icons/icon-1-47.svg" alt="" class="nav-item__icon" />
+          <span>내정보</span>
+        </button>
+      </div>
+    </nav>
+
+    <script src="./js/supabase.js"></script>
+    <script src="./js/records.js"></script>
+    <script src="./js/goals.js"></script>
+    <script src="./js/nav.js"></script>
+    <script src="./js/test.js"></script>
+  </body>
+</html>

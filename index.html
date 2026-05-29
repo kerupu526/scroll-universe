@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>스크롤 유니버스</title>
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link
+      rel="stylesheet"
+      as="style"
+      crossorigin
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css"
+    />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body class="app-body" data-page="feed">
+    <header class="app-topbar">
+      <div class="app-topbar__brand">
+        <img src="./assets/icons/logo-icon.svg" alt="" class="app-topbar__logo" />
+        <span>스크롤 유니버스</span>
+      </div>
+    </header>
+
+    <main id="app" class="app-shell">
+      <section id="view-login" class="app-view hidden">
+        <header class="px-6 pt-10 pb-6">
+          <div class="inline-flex items-center gap-2 rounded-full bg-brand-primary px-3 py-1">
+            <img src="./assets/icons/logo-icon.svg" alt="스크롤 유니버스 로고" class="h-4 w-4" />
+            <span class="text-xs font-bold tracking-wide text-white">SCROLL UNIVERSE</span>
+          </div>
+          <h1 class="mt-6 text-2xl font-bold text-brand-ink">습관을 관찰하면<br />세계가 바뀐다</h1>
+          <p class="mt-3 text-sm text-brand-muted">
+            10대 청소년의 무의식적인 숏폼 스크롤 습관을 시각적으로 확인해 보세요.
+          </p>
+        </header>
+
+        <div class="px-6 space-y-3">
+          <button class="btn-primary w-full">카카오로 시작하기</button>
+          <button class="btn-outline w-full">둘러보기</button>
+        </div>
+      </section>
+
+      <section id="view-feed" class="app-view">
+        <header class="page-header">
+          <p class="page-eyebrow">COMMUNITY FEED</p>
+          <h2 class="page-title">공유 피드</h2>
+          <p class="page-subtitle">오늘의 미션과 친구들의 인증을 확인해요.</p>
+        </header>
+        <div id="streak-banner" class="streak-banner-wrap hidden"></div>
+        <div id="feed-mission" class="feed-mission-wrap"></div>
+        <main id="feed-container" class="feed-list"></main>
+        <div id="feed-scroll-spacer" class="feed-scroll-spacer" aria-hidden="true"></div>
+        <p id="feed-end-message" class="feed-end-message">더 이상 내릴 수 없어요</p>
+      </section>
+
+      <section id="view-test" class="app-view hidden">
+        <header class="px-6 pt-10 pb-4">
+          <h2 class="text-xl font-black text-brand-ink">스크롤 & 기분 검사</h2>
+          <p class="text-sm text-brand-muted mt-1">현재 상태를 빠르게 기록해요.</p>
+        </header>
+        <div class="px-6 pb-32 space-y-4">
+          <div class="card">
+            <p class="text-sm font-semibold text-brand-ink">지금까지 숏폼 본 시간</p>
+            <p class="mt-3 text-3xl font-black text-brand-primary">01:27:32</p>
+          </div>
+          <div class="card">
+            <p class="text-sm font-semibold text-brand-ink">현재 기분</p>
+            <div class="mt-3 flex gap-2">
+              <span class="emoji-pill">🙂 괜찮음</span>
+              <span class="emoji-pill">😐 멍함</span>
+              <span class="emoji-pill">😵 피곤</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-mypage" class="app-view hidden">
+        <header class="px-6 pt-10 pb-4">
+          <h2 class="text-xl font-black text-brand-ink">내 정보</h2>
+          <p class="text-sm text-brand-muted mt-1">기록과 배지를 관리하세요.</p>
+        </header>
+        <div class="px-6 pb-32 space-y-4">
+          <div class="card">
+            <p class="text-sm text-brand-muted">닉네임</p>
+            <p class="mt-1 text-lg font-bold text-brand-ink">우주탐험가_07</p>
+          </div>
+          <div class="card">
+            <p class="text-sm font-semibold text-brand-ink">최근 배지</p>
+            <ul class="mt-3 space-y-2 text-sm text-brand-ink">
+              <li>• 7일 연속 기록 완료</li>
+              <li>• 하루 1시간 줄이기 성공</li>
+              <li>• 친구 3명 응원하기 달성</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <nav id="app-nav" class="app-nav" aria-label="메인 내비게이션">
+        <div class="nav-shell">
+          <button class="nav-item" type="button" data-nav="login">
+            <img src="./assets/icons/icon-1-313.svg" alt="" class="nav-item__icon" />
+            <span>로그인</span>
+          </button>
+          <button class="nav-item is-active" type="button" data-nav="feed">
+            <img src="./assets/icons/icon-1-42.svg" alt="" class="nav-item__icon" />
+            <span>피드</span>
+          </button>
+          <button class="nav-item" type="button" data-nav="test">
+            <img src="./assets/icons/icon-1-20.svg" alt="" class="nav-item__icon" />
+            <span>검사</span>
+          </button>
+          <button class="nav-item" type="button" data-nav="mypage">
+            <img src="./assets/icons/icon-1-47.svg" alt="" class="nav-item__icon" />
+            <span>내정보</span>
+          </button>
+        </div>
+      </nav>
+    </main>
+
+    <div id="auth-modal" class="auth-modal hidden">
+      <div class="auth-modal__backdrop" aria-hidden="true"></div>
+      <div class="auth-modal__panel" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+        <div class="inline-flex items-center gap-2 rounded-full bg-brand-primary px-3 py-1">
+          <img src="./assets/icons/logo-icon.svg" alt="스크롤 유니버스 로고" class="h-4 w-4" />
+          <span class="text-xs font-bold tracking-wide text-white">SCROLL UNIVERSE</span>
+        </div>
+        <h3 id="auth-title" class="mt-5 text-2xl font-black text-brand-ink">닉네임을 입력하고 시작하세요</h3>
+        <p class="mt-2 text-sm text-brand-muted">가입은 3초면 끝나요.</p>
+
+        <label for="nickname-input" class="sr-only">닉네임 입력</label>
+        <input
+          id="nickname-input"
+          type="text"
+          maxlength="20"
+          placeholder="예: 우주탐험가_07"
+          class="auth-input mt-6"
+        />
+        <button id="start-button" class="btn-primary w-full mt-3" type="button">시작하기</button>
+        <p id="auth-error" class="mt-3 text-sm text-rose-500 hidden"></p>
+      </div>
+    </div>
+
+    <script src="./js/supabase.js"></script>
+    <script src="./js/records.js"></script>
+    <script src="./js/goals.js"></script>
+    <script src="./js/nav.js"></script>
+    <script src="./js/feed.js"></script>
+  </body>
+</html>
